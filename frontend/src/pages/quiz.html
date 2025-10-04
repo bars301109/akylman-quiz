@@ -1,0 +1,30 @@
+
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Тест</title><link rel="stylesheet" href="../css/style.css" /></head>
+<body><div class="container">
+  <h2>Демо-тест</h2>
+  <div id="quiz-area"></div>
+  <div id="controls"></div>
+  <p><a href="profile.html">← Назад</a></p>
+</div>
+<script>
+let questions = [];
+let idx = 0;
+async function load(){
+  const res = await fetch('/api/quiz?lang=ru');
+  questions = await res.json();
+  if (!questions.length){ document.getElementById('quiz-area').innerHTML='<p>Нет доступных вопросов.</p>'; return; }
+  showQuestion();
+}
+function showQuestion(){
+  const q = questions[idx];
+  document.getElementById('quiz-area').innerHTML = `<h3>Вопрос ${idx+1} / ${questions.length}</h3><p>${q.text}</p>` + (q.options && q.options.length ? q.options.map((o,i)=>`<div><label><input name="opt" type="radio" value="${i}"/> ${o}</label></div>`).join('') : '<div><input id="ans" placeholder="Введите ответ"/></div>');
+  document.getElementById('controls').innerHTML = '<button id="next">Далее</button>';
+  document.getElementById('next').onclick = ()=>{ idx++; if(idx>=questions.length) finish(); else showQuestion(); };
+}
+function finish(){
+  document.getElementById('quiz-area').innerHTML='<h3>Тест завершён</h3><p>Спасибо!</p>';
+  document.getElementById('controls').innerHTML='';
+}
+load();
+</script></body></html>

@@ -1,0 +1,36 @@
+
+/* Basic styles for Akylman Quiz Bowl demo */
+:root{
+  --grad1: #2b6df6;
+  --grad2: #f63b3b;
+  --grad3: #2dd36f;
+  --bg: #f8fafc;
+  --accent: #2b6df6;
+}
+body{font-family:Inter, system-ui, Arial, sans-serif; margin:0; background:var(--bg); color:#111;}
+.container{max-width:1000px; margin:0 auto; padding:16px;}
+.site-header{background:#fff; border-bottom:1px solid #eee;}
+.site-header .container{display:flex; align-items:center; justify-content:space-between;}
+.logo img{height:48px;}
+.nav a{margin:0 10px; text-decoration:none; color:#333;}
+.hero{background:linear-gradient(120deg,var(--grad1),var(--grad2)); color:#fff; padding:60px 0; margin-bottom:20px;}
+.hero h1{font-size:28px; margin:0;}
+.hero h2{font-size:20px; opacity:0.95; margin:8px 0;}
+.cta{display:inline-block; background:#fff; color:#111; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; margin-top:12px;}
+.features{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:20px;}
+.feature{background:#fff; padding:12px; border-radius:8px; box-shadow:0 6px 18px rgba(15,15,15,0.03);}
+.site-footer{padding:20px 0; text-align:center; color:#666; margin-top:40px;}
+@media(max-width:600px){ .site-header .container{flex-direction:column; align-items:flex-start;} .hero{padding:36px 12px;} }
+
+
+/* Enhanced visual styles and animations */
+.hero { position:relative; overflow:hidden; }
+.hero::after{
+  content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(43,109,246,0.12), rgba(246,59,59,0.08)); pointer-events:none;
+}
+.hero-inner { animation: floatUp 900ms ease both; text-align:center; padding:40px 16px; }
+@keyframes floatUp { from { transform: translateY(12px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+.button, .cta { transition: transform .18s ease, box-shadow .18s ease; }
+.button:hover, .cta:hover { transform: translateY(-4px); box-shadow:0 12px 30px rgba(11, 32, 80, 0.12); }
+.feature { transform:translateY(0); transition: transform .3s ease; }
+.feature:hover { transform:translateY(-6px); box-shadow:0 10px 30px rgba(11,32,80,0.06); }

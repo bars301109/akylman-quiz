@@ -1,0 +1,42 @@
+
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Admin</title><link rel="stylesheet" href="../css/style.css" /></head>
+<body><div class="container">
+  <h2>Admin panel (demo)</h2>
+  <p>Используйте X-ADMIN-TOKEN header (demo token: super-secret-token) in fetch calls.</p>
+  <div>
+    <h3>Категории и вопросы</h3>
+    <button id="loadQ">Загрузить вопросы</button>
+    <div id="questions"></div>
+  </div>
+  <div>
+    <h3>Импорт CSV</h3>
+    <input type="file" id="csvfile" accept=".csv"/><button id="up">Загрузить CSV</button>
+    <div id="impmsg"></div>
+  </div>
+  <div>
+    <h3>Команды</h3>
+    <button id="loadTeams">Загрузить команды</button>
+    <div id="teams"></div>
+  </div>
+</div>
+<script>
+const ADMIN_TOKEN = 'super-secret-token';
+document.getElementById('loadQ').onclick = async ()=>{
+  const res = await fetch('/api/questions', {headers:{'X-ADMIN-TOKEN':ADMIN_TOKEN}});
+  const j = await res.json();
+  const out = document.getElementById('questions');
+  out.innerHTML = j.map(q=>`<div><strong>${q.category}</strong>: ${q.text} (id:${q.id})</div>`).join('');
+};
+document.getElementById('up').onclick = async ()=>{
+  const f = document.getElementById('csvfile').files[0];
+  if (!f) return alert('Choose file');
+  const fd = new FormData(); fd.append('file', f);
+  const r = await fetch('/api/import-csv',{method:'POST', body:fd, headers:{'X-ADMIN-TOKEN':ADMIN_TOKEN}});
+  const j = await r.json(); document.getElementById('impmsg').textContent = JSON.stringify(j);
+};
+document.getElementById('loadTeams').onclick = async ()=>{
+  const r = await fetch('/api/teams',{headers:{'X-ADMIN-TOKEN':ADMIN_TOKEN}});
+  const j = await r.json(); document.getElementById('teams').innerHTML = JSON.stringify(j, null, 2);
+};
+</script></body></html>

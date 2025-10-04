@@ -1,0 +1,17 @@
+
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Личный кабинет</title><link rel="stylesheet" href="../css/style.css" /></head>
+<body><div class="container">
+  <h2>Личный кабинет команды</h2>
+  <div id="info"></div>
+  <p><a href="quiz.html">Пройти доступный тест</a></p>
+  <p style="opacity:0.6;font-size:0.9em;"><a href="rules.html">Правила (скрытый пункт)</a></p>
+  <p><a href="../index.html">Главная</a></p>
+</div>
+<script>
+const team = JSON.parse(localStorage.getItem('team') || 'null');
+if (!team) { document.getElementById('info').innerHTML='<p>Сначала войдите</p>'; }
+else {
+  document.getElementById('info').innerHTML=`<p>Команда: ${team.team_name}<br/>Капитан: ${team.captain_name}</p>`;
+}
+</script></body></html>

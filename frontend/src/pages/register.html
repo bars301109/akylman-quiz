@@ -1,0 +1,65 @@
+
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Регистрация команды</title><link rel="stylesheet" href="../css/style.css" /></head>
+<body>
+  <div class="container">
+    <h2>Регистрация команды</h2>
+    <form id="regForm">
+      <label>Имя команды<input name="team_name" required /></label><br/>
+      <label>Логин команды<input name="login" required /></label><br/>
+      <label>Пароль<input name="password" type="password" required /></label><br/>
+      <label>Повтор пароля<input name="password2" type="password" required /></label><br/>
+      <label>ФИО капитана<input name="captain_name" required /></label><br/>
+      <label>Email капитана<input name="captain_email" type="email" /></label><br/>
+      <label>Телефон капитана<input name="captain_phone" /></label><br/>
+      <label>Школа<input name="school" /></label><br/>
+      <label>Город<input name="city" /></label><br/>
+      <label>Количество участников
+        <select name="members_count" id="members_count">
+          <option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </label>
+      <div id="members_fields"></div>
+      <button type="submit">Зарегистрировать</button>
+    </form>
+    <div id="msg"></div>
+    <p><a href="../index.html">← Назад</a></p>
+  </div>
+  <script>
+    const membersDiv = document.getElementById('members_fields');
+    function renderMembers(n){
+      membersDiv.innerHTML='';
+      for(let i=1;i< n;i++){
+        const idx = i+1;
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `<label>Участник ${idx} ФИО<input name="member_${idx}_name" required /></label><br/>`;
+        membersDiv.appendChild(wrapper);
+      }
+    }
+    renderMembers(3);
+    document.getElementById('members_count').addEventListener('change', e=> renderMembers(parseInt(e.target.value)));
+    document.getElementById('regForm').addEventListener('submit', async (ev)=>{
+      ev.preventDefault();
+      const form = ev.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.password !== data.password2){ document.getElementById('msg').textContent='Пароли не совпадают'; return; }
+      // Collect members
+      const members = [];
+      const count = parseInt(data.members_count||3);
+      for(let i=1;i< count;i++){
+        members.push({name: form[`member_${i+1}_name`].value || ''});
+      }
+      const payload = {
+        team_name: data.team_name, login: data.login, password: data.password,
+        captain_name: data.captain_name, captain_email: data.captain_email, captain_phone: data.captain_phone,
+        members, school: data.school, city: data.city
+      };
+      const resp = await fetch('/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+      const j = await resp.json();
+      if (j.ok) { document.getElementById('msg').textContent='Успешно зарегистрированы'; form.reset(); }
+      else document.getElementById('msg').textContent = j.error || 'Ошибка';
+    });
+  </script>
+</body>
+</html>
